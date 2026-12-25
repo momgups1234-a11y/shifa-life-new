@@ -235,6 +235,13 @@ footer a{color:#fff}
   form{padding:26px 20px}
 }
 </style>
+<!-- Пиксель Meta. Имя, телефон и жалобы в Meta не передаются, только факт просмотра и заявки -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1533131785351718');
+fbq('init','1533131785351718');
+fbq('track','PageView');
+</script>
 </head>
 <body>
 
@@ -667,6 +674,10 @@ footer a{color:#fff}
     });
   });
 
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+    a.addEventListener('click', function(){ if (window.fbq) fbq('track','Contact'); });
+  });
+
   document.getElementById('lead').addEventListener('submit', function(e){
     e.preventDefault();
     var name = document.getElementById('name').value.trim();
@@ -680,6 +691,7 @@ footer a{color:#fff}
     var text = 'Здравствуйте! Хочу записаться на первый сеанс.\n' +
       'Имя: ' + name + '\nТелефон: ' + phone + '\nС чем обращаюсь: ' + topic +
       (time ? '\nУдобное время: ' + time : '');
+    if (window.fbq) fbq('track','Lead');
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank');
   });
 </script>
